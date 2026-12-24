@@ -136,11 +136,9 @@
     const gateInput=document.querySelector('#gate-password');
     const gateError=document.querySelector('#gate-error');
     function unlockSite(){gate.hidden=true;siteContent.hidden=false;}
-    if(sessionStorage.getItem('party-parents-access')==='granted')unlockSite();
     gateForm.addEventListener('submit',event=>{
       event.preventDefault();
-      if(gateInput.value==='partyparents'){
-        sessionStorage.setItem('party-parents-access','granted');
+      if(gateInput.value.trim()==='partyparents'){
         gateError.textContent='';
         unlockSite();
       }else{
