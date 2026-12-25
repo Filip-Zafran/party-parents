@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="A cozy, caring weekend sleepover for kids while their parents enjoy a night out.">
-  <title>Kink-y Party Parents — kink-y.de</title>
+  <title>Party Parents</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -25,13 +25,26 @@
     .gate-card input:focus{outline:3px solid #7358a533;border-color:var(--purple)}.gate-error{min-height:1.3em;color:#a43d4a;font-size:.82rem;margin:0}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     [hidden]{display:none!important}
+
+    .event-picker-section{padding:28px 0 42px;background:#fffdfa;border-bottom:1px solid var(--line)}
+    .event-picker-section .eyebrow{display:block;margin-bottom:10px}
+    .event-picker-select{width:100%;min-height:68px;padding:14px 20px;border:2px solid #d7cbe9;border-radius:18px;background:white;color:var(--ink);font:800 clamp(1rem,2vw,1.3rem) Nunito, sans-serif;box-shadow:0 10px 24px rgba(58,45,77,.07);cursor:pointer}
+    .event-picker-select:focus{outline:3px solid #7358a533;border-color:var(--purple)}
+    .event-picker-help{margin:9px 0 0;color:var(--muted);font-size:.82rem}
+    .selected-event{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .selected-event-details,.selected-applicants{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--cream)}
+    .selected-event-details h2{font-size:1.55rem;margin:0 0 12px}.selected-event-details p{margin:5px 0;color:#505969;font-size:.88rem}
+    .event-detail-link{display:inline-flex;margin-top:8px;color:var(--purple-dark);font-weight:800;font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+    .selected-applicants .applicants-head{margin-bottom:8px}.selected-applicants p{margin:0 0 10px;color:var(--muted);font-size:.78rem}
+    .selected-applicants .applicant-line{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+    @media(max-width:700px){.selected-event{grid-template-columns:1fr}.event-picker-section{padding:22px 0 32px}.event-picker-select{min-height:60px}}
   </style>
 </head>
 <body>
   <section class="gate-screen" id="password-gate" aria-labelledby="gate-title">
     <div class="gate-card">
       <div class="gate-mark" aria-hidden="true">✦</div>
-      <h1 id="gate-title">Welcome</h1>
+      <h1 id="gate-title">Party Parents</h1>
       <p>Enter the password to visit Kink-y Party Parents.</p>
       <form id="gate-form">
         <label for="gate-password" class="sr-only">Password</label>
@@ -43,18 +56,40 @@
   </section>
   <div id="site-content" hidden>
   <header class="topbar wrap">
-    <a class="brand" href="#home" aria-label="Kink-y Party Parents home"><span class="brandmark">✦</span><span>Kink-y Party Parents<small>a cozy sleepover · kink-y.de</small></span></a>
+    <a class="brand" href="#home" aria-label="Party Parents home"><span class="brandmark">✦</span><span>Party Parents<small>a cozy sleepover · kink-y.de</small></span></a>
     <nav class="nav" aria-label="Main navigation"><a href="#program">The plan</a><a href="#about">About us</a><a href="#booking" class="pill">Apply for a sleepover <span>↗</span></a></nav>
   </header>
   <main>
+    <section class="event-picker-section" id="party-picker">
+      <div class="wrap">
+        <label class="eyebrow" for="party-day-select">Choose your party</label>
+        <select id="party-day-select" class="event-picker-select" aria-describedby="party-picker-help">
+          <option value="">Select an event to see when, where, and who’s applied</option>
+        </select>
+        <p id="party-picker-help" class="event-picker-help">Pick an event to see its date, start time, venue, and applicant preview.</p>
+        <div class="selected-event" id="selected-event" hidden>
+          <div class="selected-event-details">
+            <h2 id="selected-event-name"></h2>
+            <p><strong>When:</strong> <span id="selected-event-when"></span></p>
+            <p><strong>Where:</strong> <span id="selected-event-where"></span></p>
+            <a class="event-detail-link" id="selected-event-link" href="#" target="_blank" rel="noopener">View event details ↗</a>
+          </div>
+          <div class="selected-applicants">
+            <div class="applicants-head"><span>Applied for this party</span><span class="applicant-sample">Example preview</span></div>
+            <p>Example only. Live applications are not connected to this site yet.</p>
+            <div class="applicant-line"><span>Alex &amp; Mark · parents</span><span>Mia · 7 · girl</span><span>Leo · 5 · boy</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="hero wrap" id="home">
       <div><p class="hero-reassurance">Leave your kids with someone recommended by the community.</p><h1><span class="accent-laundry">The laundry is negotiable.</span><br><span class="accent-date">Date night isn’t.</span></h1></div>
       <div class="scene" aria-label="Illustration of a cozy child's bedroom"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="room"><div class="moon">☾</div><div class="room-window"></div><div class="rug"></div><div class="bed"></div><div class="pillow"></div><div class="teddy">🧸</div></div><div class="scene-note">pizza <b>·</b> popcorn <b>·</b> pillow forts</div></div>
     </section>
     <section class="section program" id="program"><div class="wrap"><div class="section-head"><h2>The Program</h2></div><div class="schedule-wrap"><table class="schedule-table"><thead><tr><th scope="col">Time</th><th scope="col">What’s happening</th></tr></thead><tbody><tr><td>18:00–19:00</td><td><span class="schedule-icon">👋</span><strong>Arrive & settle</strong><small>Meet everyone, explore, and take your time getting comfy.</small></td></tr><tr><td>19:00</td><td><span class="schedule-icon">🍕</span><strong>Pizza dinner</strong><small>A relaxed dinner together, with kid-approved favorites.</small></td></tr><tr><td>19:30–21:00</td><td><span class="schedule-icon">🍿</span><strong>Movie night</strong><small>A Disney movie, popcorn, and cozy blankets.</small></td></tr><tr><td>07:00–08:00</td><td><span class="schedule-icon">🥐</span><strong>Slow breakfast</strong><small>Wake up gently and share a happy breakfast.</small></td></tr><tr><td>09:00–12:00</td><td><span class="schedule-icon">🎬</span><strong>Make & play</strong><small>Create a mini film or short video, or have a gaming session.</small></td></tr><tr><td>12:00–13:00</td><td><span class="schedule-icon">💛</span><strong>Pickup time</strong><small>Come collect your little adventurer and hear all about it.</small></td></tr></tbody></table></div><div class="note-row"><span>🌙 Overnight stay</span><span>🍿 Popcorn included</span><span>🎮 Make or play</span></div></div></section>
     <section class="section" id="about"><div class="wrap details"><article class="soft-card"><h2 class="sleeping-title">Sleeping arrangements</h2><div class="room-tiles"><div class="room-tile girls"><span>🌼</span>Girls</div><div class="room-tile boys"><span>🚀</span>Boys</div><div class="room-tile flexible"><span>🧸</span>Adapted to siblings and friends</div></div></article><article class="soft-card"><span class="eyebrow">The grown-ups behind it</span><h2 style="font-size:2rem;margin-top:10px">A little about us</h2><p>We’re me, Maria, and Max (9). We love making a welcoming space where kids can settle in, join the fun, or take things at their own pace.</p><div class="hosts"><div class="host-art">👩‍👦</div><p><b>Me, Maria & Max</b><br>A family team for a cozy night in.</p></div></article></div></section>
-    <section class="section booking" id="booking"><div class="wrap booking-grid"><aside class="booking-intro"><span class="eyebrow">Weekend plans start here</span><h2>Save them a cozy spot</h2><p class="sub">Tell us a little about your family and we’ll be in touch to confirm the details.</p><div class="price-card"><div class="price-label">CHILDREN IN THIS SLEEPOVER</div><div class="price-value"><strong id="price">€100</strong><span>per child</span></div><input id="count" type="range" min="1" max="4" value="2" aria-label="Number of children"><div class="range-labels"><span>1 child</span><span>2</span><span>3</span><span>4 children</span></div><p class="calc-note" id="price-note">2 children · €100 per child</p><p class="calc-note price-scope">This price is based on <b>all children applied for the sleepover</b> as one group, not just the child on your form.</p><p class="calc-note pass-discount">✦ Kinky Pass members get <b>20% off</b> their sleepover price.</p><div class="applied-box"><div class="applied-title"><span>Currently applied</span><span class="sample-tag">Example</span></div><div class="family-row"><span class="family-icon">👨‍👩‍👧‍👦</span><div><b>Alex &amp; Mark: 2 children applied</b></div></div><div class="kid-row"><span>Mia · 7 · girl</span><span>Leo · 5 · boy</span></div></div></div></aside>
-      <form class="form-card" id="apply-form" method="post"><h3>Sleepover application</h3><p class="form-hint">A few details to help us make it a lovely stay.</p><div class="field-grid"><div class="field party-picker"><label for="party-day">Pick a party day</label><select id="party-day" name="party-day" required><option value="">Choose a party from the calendar</option></select></div><div class="applicants-panel party-picker" id="party-applicants" aria-live="polite"><div class="applicants-head"><span>Applied for this party</span><span class="applicant-sample">Example list</span></div><p>Sample names shown for layout preview. Live applications need to be connected.</p><div class="applicant-line"><span>Alex · parent</span><span>Mia · 7 · girl</span><span>Leo · 5 · boy</span></div></div>
+    <section class="section booking" id="booking"><div class="wrap booking-grid"><aside class="booking-intro"><span class="eyebrow">Weekend plans start here</span><h2>Save them a cozy spot</h2><p class="sub">Tell us a little about your family and we’ll be in touch to confirm the details.</p><div class="price-card"><div class="price-label">CHILDREN IN THIS SLEEPOVER</div><div class="price-value"><strong id="price">€100</strong><span>per child</span></div><input id="count" type="range" min="1" max="4" value="2" aria-label="Number of children"><div class="range-labels"><span>1 child</span><span>2</span><span>3</span><span>4 children</span></div><p class="calc-note" id="price-note">2 children · €100 per child</p><p class="calc-note price-scope">This price is based on <b>all children applied for the sleepover</b> as one group, not just the child on your form.</p><p class="calc-note pass-discount">✦ Kinky Pass members get <b>20% off</b> their sleepover price.</p></div></aside>
+      <form class="form-card" id="apply-form" method="post"><h3>Sleepover application</h3><p class="form-hint">A few details to help us make it a lovely stay.</p><div class="field-grid"><input id="form-party-day" name="party-day" type="hidden">
         <div class="field"><label for="parent">Parent’s first name</label><input id="parent" name="parent" required autocomplete="given-name" placeholder="Your first name"></div>
         <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
         <div class="field"><label for="child">Child’s first name</label><input id="child" name="child" required placeholder="Child’s first name"></div>
@@ -82,52 +117,54 @@
       </div><label class="consent"><input type="checkbox" required><span>I agree to be contacted about this application and understand it is not confirmed until the hosts reply.</span></label><button class="pill form-submit" type="submit">Send application <span>→</span></button><div class="form-status" id="form-status" role="status">Thanks! Your application is ready. Please contact the hosts directly to complete your booking.</div></form>
       </div></section>
     <section class="terms"><div class="wrap terms-grid"><div><span class="eyebrow">Clear plans, happy families</span><h2 style="margin-top:10px">Booking & cancellation</h2><p class="sub">We’ll keep everyone in the loop as the group fills up.</p></div><div class="terms-box"><div class="term"><span class="term-mark">1</span><span>The first <b>two children</b> can cancel free of charge until the day of the sleepover.</span></div><div class="term"><span class="term-mark">2</span><span>When a <b>third child is confirmed</b>, all families are notified. Everyone must then commit; cancellations are no longer possible.</span></div><div class="term"><span class="term-mark">3</span><span>Payment is due within <b>12 hours of confirmation.</b></span></div></div></div></section>
-    <section class="section calendar-section" id="calendar"><div class="wrap"><div class="calendar-heading"><div><span class="eyebrow">Choose a party date</span><h2>Party calendar</h2></div><div class="today-chip" id="today-label" aria-live="polite"></div></div><div class="calendar-card"><div class="calendar-toolbar"><div class="calendar-month" id="calendar-month"></div><div class="calendar-nav"><button id="prev-month" type="button" aria-label="Previous month">‹</button><button id="next-month" type="button" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Party calendar"></div><div class="calendar-details"><div class="calendar-picked-date" id="calendar-picked-date"></div><div class="calendar-event-list" id="calendar-event-list"></div></div></div><p class="calendar-source">Event names and start times from <a href="https://kink-y.de/events/all" target="_blank" rel="noopener">Kink-Y events</a>.</p></div></section>
+
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Kink-y Party Parents · kink-y.de</span><span>A cozy night for little ones, while grown-ups have their night out. &nbsp; <a href="#booking">Get in touch ↗</a><form class="logout-form" action="/_auth/logout" method="post"><button type="submit">Lock site</button></form></span></div></footer>
   <div class="mobile-cta"><a class="pill" href="#booking">Apply for a sleepover <span>→</span></a></div>
   <script>
-    document.querySelectorAll('[data-single-checks]').forEach(group=>group.addEventListener('change',event=>{
-      if(event.target.matches('input[type="checkbox"]')&&event.target.checked){group.querySelectorAll('input[type="checkbox"]').forEach(input=>{if(input!==event.target)input.checked=false;});}
-    }));
     const prices={1:250,2:100,3:70,4:60};
     const count=document.querySelector('#count');
     function updatePrice(){const n=Number(count.value);document.querySelector('#price').textContent=`€${prices[n]}`;document.querySelector('#price-note').textContent=`${n} ${n===1?'child':'children'} · €${prices[n]} per child`;}
     count.addEventListener('input',updatePrice);updatePrice();
     const eventItems=[
-      {date:'2026-12-25',time:'20:00',name:'Kink-Y x LIMINAL'},
-      {date:'2026-12-27',time:'18:00',name:'Ecstatic Dance'},
-      {date:'2026-12-31',time:'21:30',name:'Drinks & Bubbles NYE 2026'},
-      {date:'2027-01-01',time:'22:00',name:'Kink-Y x Four Play'},
-      {date:'2027-01-04',time:'19:00',name:'NIXIE IRL01'},
-      {date:'2027-01-10',time:'18:00',name:'Ecstatic Dance'},
-      {date:'2027-01-17',time:'12:00',name:'Kinky Museum - Sunday daytime Kinky event'},
-      {date:'2027-01-17',time:'18:00',name:'SIXᵗʰ: Turn On Your Senses'},
-      {date:'2027-01-25',time:'19:30',name:'Kink-Y Munch'},
-      {date:'2027-02-06',time:'21:00',name:'[NAKED] Foam Party'},
-      {date:'2027-02-21',time:'18:00',name:'Ecstatic Dance'},
-      {date:'2027-08-27',time:'12:00',name:'Kink-Y x Fluidity Festival'}
+      {date:'2026-12-25',time:'20:00',name:'Kink-Y x LIMINAL',venue:'KitKat',url:'https://kink-y.de/events/2026-12-25-kink-y-x-liminal'},
+      {date:'2026-12-27',time:'18:00',name:'Ecstatic Dance',venue:'UHU',url:'https://kink-y.de/events/2026-12-27-ecstatic-dance'},
+      {date:'2026-12-31',time:'21:30',name:'Drinks & Bubbles NYE 2026',venue:'10247',url:'https://kink-y.de/events/2026-12-31-drinks-bubbles-nye-2026'},
+      {date:'2027-01-01',time:'22:00',name:'Kink-Y x Four Play',venue:'KitKat',url:'https://kink-y.de/events/2027-01-01-kink-y-x-four-play'},
+      {date:'2027-01-04',time:'19:00',name:'NIXIE IRL01',venue:'Crack Bellmer',url:'https://kink-y.de/events/2027-01-04-nixie-irl01'},
+      {date:'2027-01-10',time:'18:00',name:'Ecstatic Dance',venue:'UHU',url:'https://kink-y.de/events/2027-01-10-ecstatic-dance'},
+      {date:'2027-01-17',time:'12:01',name:'Kinky Museum - Sunday daytime Kinky event',venue:'Club AMT',url:'https://kink-y.de/events/2027-01-17-kinky-museum-sunday-daytime-kinky-event-kinky-pink'},
+      {date:'2027-01-17',time:'18:00',name:'SIXᵗʰ: Turn On Your Senses',venue:'Alt Tempelhof',url:'https://kink-y.de/events/2027-01-17-sixth-turn-on-your-senses-enm-coaching'},
+      {date:'2027-01-25',time:'19:30',name:'Kink-Y Munch',venue:'Crack Bellmer',url:'https://kink-y.de/events/2027-01-25-kink-y-munch'},
+      {date:'2027-02-06',time:'21:00',name:'[NAKED] Foam Party',venue:'Club Sauna',url:'https://kink-y.de/events/2027-02-06-naked-foam-party'},
+      {date:'2027-02-21',time:'18:00',name:'Ecstatic Dance',venue:'UHU',url:'https://kink-y.de/events/2027-02-21-ecstatic-dance'},
+      {date:'2027-08-27',time:'12:00',name:'Kink-Y x Fluidity Festival',venue:'Wilde Möhre Festival Site',url:'https://kink-y.de/events/2027-08-27-kink-y-x-fluidity-festival'}
     ];
-    const dateKey=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
-    function berlinToday(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const val=Object.fromEntries(parts.map(p=>[p.type,p.value]));return `${val.year}-${val.month}-${val.day}`;}
+    const dateLabel=date=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`));
+    const berlinToday=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const d=Object.fromEntries(p.map(part=>[part.type,part.value]));return `${d.year}-${d.month}-${d.day}`;};
     const todayKey=berlinToday();
-    const [todayYear,todayMonth,todayDay]=todayKey.split('-').map(Number);
-    let calendarCursor=new Date(Date.UTC(todayYear,todayMonth-1,1));
-    let selectedCalendarDate=todayKey;
-    const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    const dateLabel=(key,opts={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new Intl.DateTimeFormat('en-GB',{...opts,timeZone:'UTC'}).format(new Date(`${key}T12:00:00Z`));
-    document.querySelector('#year').textContent=todayYear;
-    document.querySelector('#today-label').textContent=`Today · ${dateLabel(todayKey)}`;
-    const monthSelect=document.querySelector('#party-day');
-    eventItems.forEach((event,index)=>{if(event.date<todayKey)return;const option=document.createElement('option');option.value=String(index);option.textContent=`${dateLabel(event.date,{weekday:'short',day:'numeric',month:'short'})} · ${event.time} · ${event.name}`;monthSelect.append(option);});
-    function eventsOn(key){return eventItems.filter(e=>e.date===key).sort((a,b)=>a.time.localeCompare(b.time));}
-    function renderSelectedDay(){const dayEvents=eventsOn(selectedCalendarDate);document.querySelector('#calendar-picked-date').textContent=dateLabel(selectedCalendarDate);const list=document.querySelector('#calendar-event-list');list.innerHTML=dayEvents.length?dayEvents.map(e=>`<div class="calendar-event"><span>${e.name}</span><time>${e.time}</time></div>`).join(''):'<span class="no-events">No Kink-Y events listed for this date.</span>';}
-    function renderCalendar(){const year=calendarCursor.getUTCFullYear(),month=calendarCursor.getUTCMonth();document.querySelector('#calendar-month').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(calendarCursor);const grid=document.querySelector('#calendar-grid');grid.innerHTML=dayNames.map(day=>`<div class="weekday" role="columnheader">${day}</div>`).join('');const firstDay=new Date(Date.UTC(year,month,1));const offset=(firstDay.getUTCDay()+6)%7;const daysInMonth=new Date(Date.UTC(year,month+1,0)).getUTCDate();const total=Math.ceil((offset+daysInMonth)/7)*7;for(let i=0;i<total;i++){const dayNum=i-offset+1;const d=new Date(Date.UTC(year,month,dayNum));const key=dateKey(d);const inMonth=dayNum>=1&&dayNum<=daysInMonth;const evts=inMonth?eventsOn(key):[];const button=document.createElement('button');button.type='button';button.className=`calendar-day${inMonth?'':' outside'}${key===todayKey?' today':''}${key===selectedCalendarDate?' selected':''}${evts.length?' has-events':''}`;button.dataset.date=key;button.dataset.count=evts.length?`${evts.length} event${evts.length>1?'s':''}`:'';button.setAttribute('role','gridcell');button.setAttribute('aria-label',`${dateLabel(key)}${evts.length?`, ${evts.length} event${evts.length>1?'s':''}`:''}${key===todayKey?', today':''}`);button.innerHTML=`<span class="day-number">${d.getUTCDate()}</span>${evts.length?'<span class="event-mark" aria-hidden="true"></span>':''}`;button.addEventListener('click',()=>{selectedCalendarDate=key;if(key.slice(0,7)!==`${year}-${String(month+1).padStart(2,'0')}`)calendarCursor=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1));renderCalendar();renderSelectedDay();});grid.append(button);}renderSelectedDay();}
-    document.querySelector('#prev-month').addEventListener('click',()=>{calendarCursor=new Date(Date.UTC(calendarCursor.getUTCFullYear(),calendarCursor.getUTCMonth()-1,1));renderCalendar();});
-    document.querySelector('#next-month').addEventListener('click',()=>{calendarCursor=new Date(Date.UTC(calendarCursor.getUTCFullYear(),calendarCursor.getUTCMonth()+1,1));renderCalendar();});
-    monthSelect.addEventListener('change',()=>{const selected=eventItems[Number(monthSelect.value)];const panel=document.querySelector('#party-applicants');if(!selected){panel.classList.remove('visible');return;}panel.classList.add('visible');selectedCalendarDate=selected.date;calendarCursor=new Date(`${selected.date}T00:00:00Z`);renderCalendar();});
-    renderCalendar();
-    document.querySelector('#apply-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#form-status').style.display='block';});
+    const eventSelect=document.querySelector('#party-day-select');
+    const selectedEvent=document.querySelector('#selected-event');
+    const formPartyDay=document.querySelector('#form-party-day');
+    eventItems.forEach((event,index)=>{
+      if(event.date<todayKey)return;
+      const option=document.createElement('option');
+      option.value=String(index);
+      option.textContent=`${dateLabel(event.date)} · ${event.time} · ${event.name}`;
+      eventSelect.append(option);
+    });
+    eventSelect.addEventListener('change',()=>{
+      if(eventSelect.value===''){selectedEvent.hidden=true;formPartyDay.value='';return;}
+      const event=eventItems[Number(eventSelect.value)];
+      selectedEvent.hidden=false;
+      document.querySelector('#selected-event-name').textContent=event.name;
+      document.querySelector('#selected-event-when').textContent=`${dateLabel(event.date)} · ${event.time}`;
+      document.querySelector('#selected-event-where').textContent=event.venue;
+      const link=document.querySelector('#selected-event-link');
+      link.href=event.url;
+      formPartyDay.value=eventSelect.value;
+    });
+    document.querySelector('#apply-form').addEventListener('submit',e=>{e.preventDefault();if(eventSelect.value===''){eventSelect.focus();return;}document.querySelector('#form-status').style.display='block';});
   </script>
   <script>
     const gate=document.querySelector('#password-gate');
